@@ -1,0 +1,29 @@
+.headerContainer {
+	background-color: rgb(16, 160, 160);
+	height: 50px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.form {
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+}
+
+.form > input {
+	border: none;
+	background-color: antiquewhite;
+	padding: 7px;
+}
+
+.form > button {
+	padding: 7px;
+	border: none;
+}
+
+.form > button:hover,
+.form > button:focus {
+	background-color: antiquewhite;
+}
