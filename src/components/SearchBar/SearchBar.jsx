@@ -1,12 +1,12 @@
 import s from './SearchBar.module.css';
 import { CiSearch } from 'react-icons/ci';
 
-export const SearchBar = ({ value, onChange }) => {
+export const SearchBar = ({ submitFn }) => {
 	return (
 		<>
 			<header className={s.headerContainer}>
 				<div className='container'>
-					<form className={s.form}>
+					<form className={s.form} onSubmit={e => submitFn(e)}>
 						<div className={s.inputThumb}>
 							<div>
 								<CiSearch />
@@ -16,8 +16,6 @@ export const SearchBar = ({ value, onChange }) => {
 								autoComplete='off'
 								autoFocus
 								placeholder='Search images and photos'
-								value={value}
-								onChange={e => onChange(e)}
 								id='search'
 								name='search'
 							/>

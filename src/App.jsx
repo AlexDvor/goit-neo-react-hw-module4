@@ -6,34 +6,34 @@ import 'modern-normalize/modern-normalize.css';
 import API from './api_image';
 
 function App() {
-	const [collection, setCollection] = useState(() => []);
+	const [collection, setCollection] = useState([]);
 	const [searchField, setSearchField] = useState('');
+	const [page, setPage] = useState(1);
 
-	const handleChangeField = e => {
-		const input = e.target.value.trim();
-		setSearchField(input);
-		console.log(searchField);
+	const handleSubmitSearch = e => {
+		e.preventDefault();
+		const valueField = e.target.elements['search'].value.trim();
+		setSearchField(valueField);
 	};
 
 	useEffect(() => {
+		if (!searchField) return;
 		const fetch = async () => {
 			try {
-				const images = localStorage.getItem('items');
-				const parseList = JSON.parse(images);
-				setCollection(parseList);
-				console.log('🚀 ~ parseList:', parseList);
+				const { results } = await API.getPhotoBySearch(page, searchField);
+				setCollection(results);
 			} catch (error) {
 				console.log('🚀 ~ error:', error);
 			}
 		};
 
 		fetch();
-	}, []);
+	}, [page, searchField]);
 
 	return (
 		<>
-			<SearchBar value={searchField} onChange={handleChangeField} />
-			{collection.length && <ImageGallery list={collection} />}
+			<SearchBar submitFn={handleSubmitSearch} />
+			{collection.length > 0 && <ImageGallery list={collection} />}
 		</>
 	);
 }
