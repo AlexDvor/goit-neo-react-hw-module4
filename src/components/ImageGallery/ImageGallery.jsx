@@ -1,7 +1,7 @@
-import { ImageCard } from '../ImageCard/ImageCard';
+import ImageCard from '../ImageCard/ImageCard';
 import s from './ImageGallery.module.css';
 
-export const ImageGallery = ({ list }) => {
+const ImageGallery = ({ list }) => {
 	return (
 		<div className='container'>
 			<ul className={s.grid}>
@@ -12,3 +12,5 @@ export const ImageGallery = ({ list }) => {
 		</div>
 	);
 };
+
+export default ImageGallery;

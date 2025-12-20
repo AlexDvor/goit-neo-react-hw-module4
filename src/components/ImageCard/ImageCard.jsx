@@ -1,6 +1,6 @@
 import s from './ImageCard.module.css';
 
-export const ImageCard = ({ item }) => {
+const ImageCard = ({ item }) => {
 	const { urls } = item;
 	return (
 		<li className={s.card}>
@@ -8,3 +8,5 @@ export const ImageCard = ({ item }) => {
 		</li>
 	);
 };
+
+export default ImageCard;

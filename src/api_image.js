@@ -2,17 +2,16 @@ import axios from 'axios';
 
 axios.defaults.baseURL = 'https://api.unsplash.com/search/photos';
 
-const app_id = 844843;
-const access_key = 'KywjhUK2pcr_eQscgGBbyzeaJgfM_YSIzzPCHMmp8_4';
-const secret_key = 'hFJlo4Va1b3vpRX9fWPKGXiA9CmDd-OOYMRWYOQBOek';
+const access_key = 'KywjhUK2pcr_eQscgGBbyzeaJgfM_YSIzzPCHMmp8_4ffffff';
 
 // <https://api.unsplash.com/search/photos?page=1&query=office>
 
-const getSearchParams = (page, query) => {
+const getSearchParams = (page, query, per_page = 20) => {
 	return {
 		client_id: access_key,
 		page,
 		query,
+		per_page,
 	};
 };
 

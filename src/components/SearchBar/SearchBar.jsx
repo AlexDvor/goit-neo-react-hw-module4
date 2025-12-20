@@ -1,12 +1,23 @@
 import s from './SearchBar.module.css';
+import { message } from '../../utils/message';
 import { CiSearch } from 'react-icons/ci';
 
-export const SearchBar = ({ submitFn }) => {
+const SearchBar = ({ submitFn }) => {
+	const handleSubmit = e => {
+		e.preventDefault();
+		const valueField = e.target.elements['search'].value.trim();
+		if (!valueField) {
+			message('Please enter text to search', 'info');
+			return;
+		}
+		submitFn(valueField);
+	};
+
 	return (
 		<>
 			<header className={s.headerContainer}>
 				<div className='container'>
-					<form className={s.form} onSubmit={e => submitFn(e)}>
+					<form className={s.form} onSubmit={e => handleSubmit(e)}>
 						<div className={s.inputThumb}>
 							<div>
 								<CiSearch />
@@ -28,3 +39,5 @@ export const SearchBar = ({ submitFn }) => {
 		</>
 	);
 };
+
+export default SearchBar;
