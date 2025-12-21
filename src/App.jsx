@@ -4,11 +4,12 @@ import { useEffect, useState } from 'react';
 import SearchBar from './components/SearchBar/SearchBar';
 import ImageGallery from './components/ImageGallery/ImageGallery';
 import LoadMoreBtn from './components/LoadMoreBtn/LoadMoreBtn';
-
-import API from './api_image';
-import { message } from './utils/message';
 import Loader from './components/Loader/Loader';
 import ErrorMessage from './components/ErrorMessage/ErrorMessage';
+import ImageModal from './components/ImageModal/ImageModal';
+
+import { message } from './utils/message';
+import API from './api_image';
 
 function App() {
 	const [collection, setCollection] = useState([]);
@@ -17,6 +18,8 @@ function App() {
 	const [totalPages, setTotalPages] = useState(0);
 	const [error, setError] = useState(false);
 	const [page, setPage] = useState(1);
+	const [modalIsOpen, setIsOpen] = useState(false);
+	const [selectedImage, setSelectedImage] = useState(null);
 
 	useEffect(() => {
 		if (!searchField) return;
@@ -55,12 +58,34 @@ function App() {
 		setPage(prev => prev + 1);
 	};
 
+	const handleClickCard = image => {
+		if (!image) return;
+		const {
+			urls: { full },
+			alt_description,
+		} = image;
+		setSelectedImage({ full, alt_description });
+		setIsOpen(true);
+	};
+
+	const closeModal = () => {
+		setIsOpen(false);
+		setSelectedImage(null);
+	};
+
 	return (
 		<>
 			<SearchBar submitFn={handleSubmitSearch} />
-			{collection.length > 0 && <ImageGallery list={collection} />}
+			{collection.length > 0 && (
+				<ImageGallery list={collection} onCardClick={handleClickCard} />
+			)}
 			{page < totalPages && <LoadMoreBtn onClick={handleLoadMoreBtn} />}
 			{error && <ErrorMessage />}
+			<ImageModal isOpen={modalIsOpen} onClose={closeModal}>
+				{selectedImage && (
+					<img src={selectedImage.full} alt={selectedImage.alt_description} />
+				)}
+			</ImageModal>
 			<Loader isLoading={isLoading} />
 		</>
 	);
